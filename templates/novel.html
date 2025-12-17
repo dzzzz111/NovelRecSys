@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ novel.title }} - 小说推荐系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">📚 小说推荐系统</a>
+            <nav class="nav">
+                <a href="/">首页</a>
+                <a href="/user/1">我的推荐</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- 小说详情 -->
+        <section class="section">
+            <div class="container">
+                <div class="novel-detail">
+                    <div class="novel-detail-cover">
+                        <img src="/static/images/covers/cover_{{ (novel.novel_id % 10) + 1 }}.png"
+                            alt="{{ novel.title }}" class="cover-image-large">
+                    </div>
+                    <div class="novel-detail-info">
+                        <h1 class="novel-detail-title">{{ novel.title }}</h1>
+                        <p class="novel-detail-author">作者: {{ novel.author }}</p>
+                        <div class="novel-detail-meta">
+                            <span class="tag category">{{ novel.category }}</span>
+                            <span class="tag status {{ 'completed' if novel.status == '已完结' else 'ongoing' }}">
+                                {{ novel.status }}
+                            </span>
+                            <span class="tag">{{ novel.word_count_display }}</span>
+                        </div>
+                        <div class="novel-detail-tags">
+                            {% for tag in novel.tags %}
+                            <span class="tag">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="novel-detail-stats">
+                            <div class="stat">
+                                <span class="stat-value">⭐ {{ novel.rating }}</span>
+                                <span class="stat-label">评分</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">{{ novel.rating_count }}</span>
+                                <span class="stat-label">评分人数</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">{{ novel.collect_count }}</span>
+                                <span class="stat-label">收藏数</span>
+                            </div>
+                        </div>
+                        <p class="novel-detail-desc">{{ novel.description }}</p>
+                        <div class="novel-detail-actions">
+                            <button class="btn btn-primary">开始阅读</button>
+                            <button class="btn btn-secondary">加入书架</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 相似推荐 -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>📖 相似推荐</h2>
+                </div>
+                <div class="novel-grid">
+                    {% for rec in similar_novels %}
+                    <a href="/novel/{{ rec.novel_id }}" class="novel-card">
+                        <div class="novel-cover">
+                            <img src="/static/images/covers/cover_{{ (rec.novel_id % 10) + 1 }}.png"
+                                alt="{{ rec.title }}" class="cover-image">
+                            <span class="novel-status {{ 'completed' if rec.status == '已完结' else 'ongoing' }}">
+                                {{ rec.status }}
+                            </span>
+                        </div>
+                        <div class="novel-info">
+                            <h3 class="novel-title">{{ rec.title }}</h3>
+                            <p class="novel-author">{{ rec.author }}</p>
+                            <div class="novel-meta">
+                                <span class="novel-category">{{ rec.category }}</span>
+                                <span class="novel-rating">⭐ {{ rec.rating }}</span>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>📚 小说推荐系统 | 基于 Embedding 的智能推荐</p>
+        </div>
+    </footer>
+</body>
+
+</html>

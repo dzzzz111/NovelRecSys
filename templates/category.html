@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category }} - 小说推荐系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">📚 小说推荐系统</a>
+            <nav class="nav">
+                <a href="/">首页</a>
+                <a href="/user/1">我的推荐</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>{{ category }} <span class="count">({{ total }}本)</span></h2>
+                </div>
+                <div class="novel-grid">
+                    {% for novel in novels %}
+                    <a href="/novel/{{ novel.novel_id }}" class="novel-card">
+                        <div class="novel-cover">
+                            <img src="/static/images/covers/cover_{{ (novel.novel_id % 10) + 1 }}.png"
+                                alt="{{ novel.title }}" class="cover-image">
+                            <span class="novel-status {{ 'completed' if novel.status == '已完结' else 'ongoing' }}">
+                                {{ novel.status }}
+                            </span>
+                        </div>
+                        <div class="novel-info">
+                            <h3 class="novel-title">{{ novel.title }}</h3>
+                            <p class="novel-author">{{ novel.author }}</p>
+                            <div class="novel-meta">
+                                <span class="novel-category">{{ novel.category }}</span>
+                                <span class="novel-rating">⭐ {{ novel.rating }}</span>
+                            </div>
+                            <p class="novel-desc">{{ novel.description[:50] }}...</p>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>📚 小说推荐系统 | 基于 Embedding 的智能推荐</p>
+        </div>
+    </footer>
+</body>
+
+</html>
